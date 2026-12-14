@@ -1,0 +1,237 @@
+Site2R2#sh run
+Building configuration...
+
+Current configuration : 5718 bytes
+!
+! Last configuration change at 21:13:20 UTC Sun Dec 13 2026 by cisco
+!
+version 17.18
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+!
+hostname Site2R2
+!
+boot-start-marker
+boot-end-marker
+!
+!
+aaa new-model
+!
+!
+aaa authentication login default local
+!
+aaa session-id common
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip dhcp excluded-address 10.2.10.1 10.2.10.19
+ip dhcp excluded-address 10.2.10.30 10.2.10.255
+ip dhcp excluded-address 10.2.20.1 10.2.20.19
+ip dhcp excluded-address 10.2.20.30 10.2.20.255
+!
+ip dhcp pool SITE2WS
+ network 10.2.10.0 255.255.255.0
+ default-router 10.2.10.1 
+ dns-server 10.2.5.1 10.2.6.1 
+ domain-name example.com
+!
+ip dhcp pool SITE2SRV
+ network 10.2.20.0 255.255.255.0
+ default-router 10.2.20.1 
+ dns-server 10.2.5.1 10.2.6.1 
+ domain-name example.com
+!
+!
+!
+no ip domain lookup
+ip domain name example.com
+ip cef
+login on-success log
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+crypto pki trustpoint TP-self-signed-2039820
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-2039820
+ revocation-check none
+ rsakeypair TP-self-signed-2039820
+ hash sha512
+!
+!
+crypto pki certificate chain TP-self-signed-2039820
+ certificate self-signed 01
+  3082032A 30820212 A0030201 02020101 300D0609 2A864886 F70D0101 0D050030 
+  2E312C30 2A060355 04030C23 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 32303339 38323030 1E170D32 36313231 32313134 3131305A 
+  170D3336 31323131 31313431 31305A30 2E312C30 2A060355 04030C23 494F532D 
+  53656C66 2D536967 6E65642D 43657274 69666963 6174652D 32303339 38323030 
+  82012230 0D06092A 864886F7 0D010101 05000382 010F0030 82010A02 82010100 
+  D3E28B92 3F4F9801 6D160C1C A127F963 0751A8E0 CE823C24 0211AF27 E58DFF41 
+  7168E22B ED60A409 98511292 C4939D55 7A3D58C3 3F8C3436 16940570 A367F7AD 
+  8F476BBF 308A96AA A14024BC 6456B2B2 A2425F80 BE2C9151 9E814DBB 97D3DDFC 
+  153F6701 343C00F2 32106235 B6018484 512014F8 1DC9A541 7BDDB80A 87C182EC 
+  3354CB6F AAD37679 86D287A0 08DA8F82 3284647F 8D221887 92F83C13 073B6C86 
+  8409DA27 F12AD296 866CC292 4C9FB978 B0EE7FA2 3F8196DE 43283CD2 5CF878D1 
+  8CBC4E10 C82380EA 7E069833 807661E6 132F803B CB23881C 86F4EC91 E74D1974 
+  C70168AF EE51AFFF 612D86CA D210A7DA 47902DBE CF6BEB64 B428B005 A580A723 
+  02030100 01A35330 51301D06 03551D0E 04160414 1B484897 6B30767C B85BDFCA 
+  5B794E8D 1DB607CF 301F0603 551D2304 18301680 141B4848 976B3076 7CB85BDF 
+  CA5B794E 8D1DB607 CF300F06 03551D13 0101FF04 05300301 01FF300D 06092A86 
+  4886F70D 01010D05 00038201 010031CB 7C805802 9E9B1445 876ED277 2D05EC73 
+  87E8AC84 731DECF1 ABEFE700 5DC0AEE7 7C258A5F 8678AEBA 3666DAF8 9C03C098 
+  ADB1CE89 346551A3 59A4D9AE 9DEA7FE8 1FC8B35E 782E1DAA BAE3FB9D 4C024C7F 
+  F187BCB0 9747028C 393C36F1 D1999540 358AD70C 84F70740 410ACDEA 7B8BC737 
+  2CA30B00 653F8712 D952661C A3FA81DA 8E9AD924 6E11F686 84998CE5 046DC15D 
+  EE32C74C 577A9D7A 775B3191 75DCBA3B 8B2195D3 E27F61EE 32D72E93 36780DB1 
+  D5AF56C5 92C4869D 0E03CC30 2AA4022E E6B34833 ABD0417D 75087E33 6880B645 
+  1A788E51 F6D2B873 A857E38C B2993364 F6ED08E5 599D5F76 B7B77116 A216C580 
+  0570556B 282BA45B 2E74C233 C7F4
+        quit
+!
+!
+memory free low-watermark processor 79866
+!
+!
+spanning-tree mode rapid-pvst
+!
+enable secret 9 $9$Y8Jj2zxrbNg8Ek$7glZQ8w9ImY1rZRfBSFCf7QVEdZFb7h22BqiXTsFq3U
+!
+username cisco privilege 15 password 7 00071A150754
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+crypto isakmp policy 1
+ encryption aes 256
+ hash sha512
+ authentication pre-share
+ group 16
+ lifetime 3600
+crypto isakmp key cisco address 3.3.3.2        
+!
+crypto ipsec security-association lifetime seconds 1800
+!
+crypto ipsec transform-set Site1R2-Site2R2 esp-aes 256 esp-sha512-hmac 
+ mode tunnel
+!
+!
+!
+crypto map CMAP 10 ipsec-isakmp 
+ set peer 3.3.3.2
+ set security-association lifetime seconds 900
+ set transform-set Site1R2-Site2R2 
+ set pfs group14
+ match address 100
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 10.4.4.4 255.255.255.255
+ ip ospf 1 area 0
+!
+interface Ethernet0/0
+ ip address 4.4.4.2 255.255.255.252
+ ip access-group OUTSIDE-IN in
+ crypto map CMAP
+!
+interface Ethernet0/1
+ ip address 10.2.6.1 255.255.255.252
+ ip ospf 1 area 0
+!
+interface Ethernet0/2
+ no ip address
+ shutdown
+!
+interface Ethernet0/3
+ no ip address
+ shutdown
+!
+router ospf 1
+ router-id 10.2.6.1
+ default-information originate
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip route 0.0.0.0 0.0.0.0 4.4.4.1
+ip ssh bulk-mode 131072
+!
+ip access-list extended OUTSIDE-IN
+ 10 permit udp host 3.3.3.2 host 4.4.4.2 eq isakmp
+ 20 permit udp host 3.3.3.2 host 4.4.4.2 eq non500-isakmp
+ 30 permit esp host 3.3.3.2 host 4.4.4.2
+ 40 permit icmp host 3.3.3.2 host 4.4.4.2
+ 45 permit icmp host 10.1.20.3 host 10.4.4.4 log
+ 46 permit icmp 10.1.10.0 0.0.0.255 host 10.4.4.4
+ 47 permit tcp 10.1.10.0 0.0.0.255 host 10.4.4.4 eq 22
+ 50 deny ip any any log
+no logging btrace
+ip access-list standard 1
+ 10 permit 10.1.10.0 0.0.0.255
+ 20 permit 10.2.10.0 0.0.0.255
+ip access-list extended 100
+ 10 permit ip 10.2.10.0 0.0.0.255 10.1.10.0 0.0.0.255
+ 20 permit ip 10.2.10.0 0.0.0.255 10.1.20.0 0.0.0.255
+ 30 permit ip 10.2.20.0 0.0.0.255 10.1.20.0 0.0.0.255
+ 40 permit ip 10.2.20.0 0.0.0.255 10.1.10.0 0.0.0.255
+ 50 permit ip 10.2.10.0 0.0.0.255 10.1.99.0 0.0.0.255
+ 51 permit ip 10.2.10.0 0.0.0.255 host 10.1.1.1
+ 52 permit ip 10.2.10.0 0.0.0.255 host 10.3.3.3
+ 55 permit ip 10.2.99.0 0.0.0.255 10.1.10.0 0.0.0.255
+ 56 permit ip host 10.4.4.4 10.1.10.0 0.0.0.255
+ 60 permit ip host 10.4.4.4 host 10.1.20.3
+ 70 permit ip host 10.2.20.3 host 10.3.3.3
+!
+!
+!
+!
+!
+control-plane
+!
+!
+!
+line con 0
+ activation-character 13
+ logging synchronous
+line aux 0
+ activation-character 13
+line vty 0 4
+ access-class 1 in
+ activation-character 13
+ transport input ssh
+!
+!
+!
+!
+end
+

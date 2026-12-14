@@ -1,0 +1,240 @@
+Site2R1#sh run
+Building configuration...
+
+Current configuration : 5869 bytes
+!
+! Last configuration change at 20:54:06 UTC Sun Dec 13 2026 by cisco
+!
+version 17.18
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+!
+hostname Site2R1
+!
+boot-start-marker
+boot-end-marker
+!
+!
+aaa new-model
+!
+!
+aaa authentication login default local
+!
+aaa session-id common
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip dhcp excluded-address 10.2.10.1 10.2.10.9
+ip dhcp excluded-address 10.2.10.20 10.2.10.255
+ip dhcp excluded-address 10.2.20.1 10.2.20.9
+ip dhcp excluded-address 10.2.20.20 10.2.20.255
+!
+ip dhcp pool SITE2WS
+ network 10.2.10.0 255.255.255.0
+ default-router 10.2.10.1 
+ dns-server 10.2.5.1 10.2.6.1 
+ domain-name example.com
+!
+ip dhcp pool SITE2SRV
+ network 10.2.20.0 255.255.255.0
+ default-router 10.2.20.1 
+ dns-server 10.2.5.1 10.2.6.1 
+ domain-name example.com
+!
+!
+!
+no ip domain lookup
+ip domain name example.com
+ip cef
+login on-success log
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+crypto pki trustpoint TP-self-signed-2039819
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-2039819
+ revocation-check none
+ rsakeypair TP-self-signed-2039819
+ hash sha512
+!
+!
+crypto pki certificate chain TP-self-signed-2039819
+ certificate self-signed 01
+  3082032A 30820212 A0030201 02020101 300D0609 2A864886 F70D0101 0D050030 
+  2E312C30 2A060355 04030C23 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 32303339 38313930 1E170D32 36313231 32313134 3130365A 
+  170D3336 31323131 31313431 30365A30 2E312C30 2A060355 04030C23 494F532D 
+  53656C66 2D536967 6E65642D 43657274 69666963 6174652D 32303339 38313930 
+  82012230 0D06092A 864886F7 0D010101 05000382 010F0030 82010A02 82010100 
+  BF7077DA 0AD7E194 6EC5ABFF A0F3F90A BEB9C217 0D595554 44AFE120 F7B50570 
+  1C95AF05 EE0A060F 58EC8155 9EF22545 A33BAB14 41C2A645 A57C5532 66D98CCA 
+  2F74C88E 3F96719E 4806A8C1 78870EEA DC9B4CD4 1046DA0D 14B9C7CB 57AF80E6 
+  09CA91DC BD63C608 688C9448 F8E74D63 42AA3A83 251D065E C9CEB8D8 C7B5736F 
+  567AC753 E214C150 FDC9E60F 04EF56B6 C5A5AEA1 BEA7AC77 BB08C9F1 E4E2E019 
+  90E15CAF 0CF1D466 9124F431 E57B41CC 95BB9A46 83EE0D5A 38BC9880 CFCE4E6C 
+  3E881551 34176D44 53970D73 67DC2F6C 1097FF83 6035B044 3885AF01 FED6633D 
+  09D1CEDB 5A1F3475 C15BB250 4F0E233F DC375852 89D7F4A7 32305BB2 33985B4F 
+  02030100 01A35330 51301D06 03551D0E 04160414 58905358 A79AC2E5 28888405 
+  042C9655 9E32E392 301F0603 551D2304 18301680 14589053 58A79AC2 E5288884 
+  05042C96 559E32E3 92300F06 03551D13 0101FF04 05300301 01FF300D 06092A86 
+  4886F70D 01010D05 00038201 01000681 FFFC6830 C9FE8BF3 635BCCD6 7F338AD4 
+  5C9A85EA 52BB2671 E809C87B 683EA6B5 8616B61F E26AFFF9 C31E7144 EDD3D6F0 
+  B486A3D2 57149C66 B3A1DD47 B8CA0E69 7B7C0A49 63AE73D4 75E223AB 218736C0 
+  CF421AF0 52DFD904 99FC222E 723B700C C2E879BB 758CCD3B 8675F9B1 38156FE3 
+  8D2EC589 72C481EA E5E6798A 93A7E524 BC723D40 193FF40C 86207B9F 79089ED4 
+  E0589F9B 96EA26CD 4810E2E4 D1363053 DBC81D5A ABE00942 131B9F2B 8D06F459 
+  D2AB31B2 2CB34439 18C0B79C 6AC31E5D 90CB4A7D 2C206DD2 BD650453 6F1B1601 
+  4E1A47B5 5424D371 F30A1AE8 6AB6654F 440B5A83 39655E94 85867AD8 126E98FF 
+  6A19F031 75292D2C A9DE4DB5 0D5E
+        quit
+!
+!
+memory free low-watermark processor 79866
+!
+!
+spanning-tree mode rapid-pvst
+!
+enable secret 9 $9$qV83tsBfbw6Ypk$UdibfN9CMe/JR.ZCkmio2p5Jk8tuz./KoeR7lUNKpLg
+!
+username cisco privilege 15 password 7 14141B180F0B
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+crypto isakmp policy 1
+ encryption aes 256
+ hash sha512
+ authentication pre-share
+ group 16
+ lifetime 3600
+crypto isakmp key cisco address 1.1.1.2        
+!
+crypto ipsec security-association lifetime seconds 1800
+!
+crypto ipsec transform-set Site1R1-Site2R1 esp-aes 256 esp-sha512-hmac 
+ mode tunnel
+!
+!
+!
+crypto map CMAP 10 ipsec-isakmp 
+ set peer 1.1.1.2
+ set security-association lifetime seconds 900
+ set transform-set Site1R1-Site2R1 
+ set pfs group14
+ match address 100
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 10.2.2.2 255.255.255.255
+ ip ospf 1 area 0
+!
+interface Ethernet0/0
+ ip address 2.2.2.2 255.255.255.252
+ ip access-group OUTSIDE-IN in
+ crypto map CMAP
+!
+interface Ethernet0/1
+ ip address 10.2.5.1 255.255.255.252
+ ip ospf 1 area 0
+!
+interface Ethernet0/2
+ no ip address
+ shutdown
+!
+interface Ethernet0/3
+ no ip address
+ shutdown
+!
+router ospf 1
+ router-id 10.2.5.1
+ default-information originate
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip route 0.0.0.0 0.0.0.0 2.2.2.1
+ip ssh bulk-mode 131072
+!
+ip access-list extended OUTSIDE-IN
+ 10 permit udp host 1.1.1.2 host 2.2.2.2 eq isakmp
+ 20 permit udp host 1.1.1.2 host 2.2.2.2 eq non500-isakmp
+ 30 permit esp host 1.1.1.2 host 2.2.2.2
+ 40 permit icmp host 1.1.1.2 host 2.2.2.2
+ 45 permit icmp host 10.1.10.2 host 10.2.2.2 log
+ 46 permit icmp 10.1.10.0 0.0.0.255 host 10.2.2.2
+ 47 permit tcp 10.1.10.0 0.0.0.255 host 10.2.2.2 eq 22
+ 48 permit icmp 10.1.10.0 0.0.0.255 host 10.4.4.4
+ 49 permit tcp 10.1.10.0 0.0.0.255 host 10.4.4.4 eq 22
+ 50 deny ip any any log
+no logging btrace
+ip access-list standard 1
+ 10 permit 10.1.10.0 0.0.0.255
+ 20 permit 10.2.10.0 0.0.0.255
+ip access-list extended 100
+ 10 permit ip 10.2.10.0 0.0.0.255 10.1.10.0 0.0.0.255
+ 20 permit ip 10.2.10.0 0.0.0.255 10.1.20.0 0.0.0.255
+ 30 permit ip 10.2.20.0 0.0.0.255 10.1.20.0 0.0.0.255
+ 40 permit ip 10.2.20.0 0.0.0.255 10.1.10.0 0.0.0.255
+ 50 permit ip 10.2.10.0 0.0.0.255 10.1.99.0 0.0.0.255
+ 51 permit ip 10.2.10.0 0.0.0.255 host 10.1.1.1
+ 52 permit ip 10.2.10.0 0.0.0.255 host 10.3.3.3
+ 55 permit ip 10.2.99.0 0.0.0.255 10.1.10.0 0.0.0.255
+ 60 permit ip host 10.2.2.2 host 10.1.10.2
+ 70 permit ip host 10.2.10.2 host 10.1.1.1
+ 80 permit ip host 10.2.2.2 10.1.10.0 0.0.0.255
+ 90 permit ip host 10.4.4.4 10.1.10.0 0.0.0.255
+!
+!
+!
+!
+!
+control-plane
+!
+!
+!
+line con 0
+ activation-character 13
+ logging synchronous
+line aux 0
+ activation-character 13
+line vty 0 4
+ access-class 1 in
+ activation-character 13
+ transport input ssh
+!
+!
+!
+!
+end
+

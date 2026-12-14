@@ -1,0 +1,164 @@
+Site2AL2#sh run
+Building configuration...
+
+Current configuration : 3967 bytes
+!
+! Last configuration change at 20:31:36 UTC Sun Dec 13 2026
+!
+version 17.18
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+!
+hostname Site2AL2
+!
+boot-start-marker
+boot-end-marker
+!
+!
+aaa new-model
+!
+!
+aaa authentication login default local
+!
+!
+aaa session-id common
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip audit notify log
+ip audit po max-events 100
+no ip domain lookup
+ip domain name example.com
+ip cef
+login on-success log
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+crypto pki trustpoint TP-self-signed-2039828
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-2039828
+ revocation-check none
+ rsakeypair TP-self-signed-2039828
+ hash sha512
+!
+!
+crypto pki certificate chain TP-self-signed-2039828
+ certificate self-signed 01
+  3082032A 30820212 A0030201 02020101 300D0609 2A864886 F70D0101 0D050030 
+  2E312C30 2A060355 04030C23 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 32303339 38323830 1E170D32 36313231 33313333 3435315A 
+  170D3336 31323132 31333334 35315A30 2E312C30 2A060355 04030C23 494F532D 
+  53656C66 2D536967 6E65642D 43657274 69666963 6174652D 32303339 38323830 
+  82012230 0D06092A 864886F7 0D010101 05000382 010F0030 82010A02 82010100 
+  D998DDE9 DDC509A5 F740C827 6442555F 3E61157E 8FF21EF8 DBB1B6A3 FC2E9820 
+  0B6A7629 249B2BE6 87027CE5 F2D62493 7AEABB96 5F32AAA4 7C26A08C 8EE3F096 
+  DAB820CC C3F7CD6E 95286293 41F67D30 3896B6A0 56C9ADFC 9FD37F18 E5E9CC14 
+  83022C6D 75DDFB1C 581041E2 DD8EAC5D 094ED6A1 F222F6D9 9ED76E6E AF892AA0 
+  C161DEA0 32F40FD8 516E07A5 79888A43 F8A1020D 71CE780D 1463A19A 2509647C 
+  D235B503 8EA9B9C9 25D3ECE6 46887EC7 944B7F8A 95BF77BD A722511D B4A37D52 
+  FAF14181 AB7877EB B8802E95 1DFEC652 20FC0FF4 0BB26B10 858E7109 729E3249 
+  9FE96799 956F2D56 E422659D DFDDBB70 53D647BA 7A2F595D 1C757632 E77CACAF 
+  02030100 01A35330 51301D06 03551D0E 04160414 2276400E 1F9D1C36 E0CA0B7A 
+  E5BFD2D8 2974C50A 301F0603 551D2304 18301680 14227640 0E1F9D1C 36E0CA0B 
+  7AE5BFD2 D82974C5 0A300F06 03551D13 0101FF04 05300301 01FF300D 06092A86 
+  4886F70D 01010D05 00038201 01007B2D 5873043E 25A09483 03786A05 685F5E73 
+  F725895D 6C16C369 66CE2222 7C4EA5C0 C477322A 85CA6AEB BC8BEC2C 1228F682 
+  FB1C6406 8E84A813 66207543 A958D3D9 D77653C4 AF53BA7D 68CA9D8C 2AF0FB76 
+  47244953 DBB65C78 01BDF8D7 A8052ECB E7A249D8 2E2C8E0C 488BD133 EA76F2AE 
+  0352BE99 C6381036 A5F4719F E925F11D 2E655929 478466ED 2783C70F B513ECC9 
+  A5484B87 DF02BA99 0EF94E65 F556E22E CD01E9BF AA09AA0A D45C1DFE 3BA550FF 
+  ACFB7113 8A3BAC53 2819C5E0 DF161FED 61B05183 35443907 05D034B7 E58CCBF7 
+  816F451A 1395BB1F 5EEF842D AAABB59A 438E3B6F CADB334A D41B3DA1 92C0E8A2 
+  506919D1 2CF7616E 6183183C 01F8
+        quit
+!
+!
+memory free low-watermark processor 79236
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+enable secret 9 $9$ZxllUsDcLpvy7E$LhWD2lLTuitslaYYcZs2pCDclLWa7i6noUc4OmHfaZA
+!
+username cisco privilege 15 password 7 05080F1C2243
+!
+vlan internal allocation policy ascending
+!
+!
+!
+!
+!
+interface Ethernet0/0
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,99
+ switchport mode trunk
+!
+interface Ethernet0/1
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,99
+ switchport mode trunk
+!
+interface Ethernet0/2
+ switchport access vlan 20
+ switchport mode access
+!
+interface Ethernet0/3
+ switchport access vlan 20
+ switchport mode access
+!
+interface Vlan99
+ ip address 10.2.99.11 255.255.255.0
+!
+ip default-gateway 10.2.99.1
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip ssh bulk-mode 131072
+ip route 10.1.10.0 255.255.255.0 10.2.99.1
+ip route 10.2.10.0 255.255.255.0 10.2.99.1
+!
+no logging btrace
+ip access-list standard 1
+ 10 permit 10.1.10.0 0.0.0.255
+ 20 permit 10.2.10.0 0.0.0.255
+!
+!
+!
+!
+!
+control-plane
+!
+!
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ access-class 1 in
+ transport input ssh
+!
+!
+end
+

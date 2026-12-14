@@ -1,0 +1,19 @@
+Site-to-Site IPsec VPN Lab — Verification Results
+
+Status
+------
+Normal operation and failover testing completed successfully. The lab behaved
+as expected during the tests performed.
+
+Verified
+--------
+- Site-to-site IPsec VPN connectivity between the two sites.
+- Inter-site traffic passed successfully during normal operation.
+- WAN/VPN failover was tested and traffic continued to operate as expected.
+- The outside interface ACL issue encountered during troubleshooting was
+  corrected; end-to-end connectivity was confirmed afterward.
+
+Notes
+-----
+This file records the test outcomes at a summary level. Add command output
+or specific failover scenarios only if you want to preserve detailed evidence.

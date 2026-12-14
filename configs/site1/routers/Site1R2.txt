@@ -1,0 +1,239 @@
+Site1R2#sh run
+Building configuration...
+
+Current configuration : 5821 bytes
+!
+! Last configuration change at 21:11:49 UTC Sun Dec 13 2026 by cisco
+!
+version 17.18
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+!
+hostname Site1R2
+!
+boot-start-marker
+boot-end-marker
+!
+!
+aaa new-model
+!
+!
+aaa authentication login default local
+!
+aaa session-id common
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip dhcp excluded-address 10.1.10.1 10.1.10.19
+ip dhcp excluded-address 10.1.10.30 10.1.10.255
+ip dhcp excluded-address 10.1.20.1 10.1.20.19
+ip dhcp excluded-address 10.1.20.30 10.1.20.255
+!
+ip dhcp pool SITE1WS
+ network 10.1.10.0 255.255.255.0
+ default-router 10.1.10.1 
+ dns-server 10.1.5.1 10.1.6.1 
+ domain-name example.com
+!
+ip dhcp pool SITE1SRV
+ network 10.1.20.0 255.255.255.0
+ default-router 10.1.20.1 
+ dns-server 10.1.5.1 10.1.6.1 
+ domain-name example.com
+!
+!
+!
+no ip domain lookup
+ip domain name example.com
+ip cef
+login on-success log
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+crypto pki trustpoint TP-self-signed-2039818
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-2039818
+ revocation-check none
+ rsakeypair TP-self-signed-2039818
+ hash sha512
+!
+!
+crypto pki certificate chain TP-self-signed-2039818
+ certificate self-signed 01
+  3082032A 30820212 A0030201 02020101 300D0609 2A864886 F70D0101 0D050030 
+  2E312C30 2A060355 04030C23 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 32303339 38313830 1E170D32 36313231 32313134 3130315A 
+  170D3336 31323131 31313431 30315A30 2E312C30 2A060355 04030C23 494F532D 
+  53656C66 2D536967 6E65642D 43657274 69666963 6174652D 32303339 38313830 
+  82012230 0D06092A 864886F7 0D010101 05000382 010F0030 82010A02 82010100 
+  E4C32B5E C98672EE 1E4DA088 870957D0 5048902B 3418BA7E 68B997D0 41EDC378 
+  23789518 4C6C659F 3F369B61 7E90B549 6CB0C383 058DD537 48C0524A 3137F79F 
+  742CE972 5170F28B 3F16F25F A7B61F3B C02D3100 1A016EEC 3DF34DE4 CC71C37C 
+  57343119 B193EEAF 04D24916 D427B971 9389B900 5673756B 2559E8F3 220924AA 
+  6F372F26 4A00008A 2C7AC129 9B7CEDF9 8FFE612E 3353B1F0 150C9147 635AA1A3 
+  A4E0A3E8 920AE2AD 4EA30F4E C4A7F99C 06D70992 405537D3 149A9F2D 64A6F9B2 
+  1F96A95C C7637D02 C08AC26F F8290AF0 9A3C6D01 6DED755A FD274BB8 3A24596F 
+  0BA32EC7 C4DBD5AA DF40FEEE D4BF441D 346C7FD0 474EF329 911F2BE7 FB654D9F 
+  02030100 01A35330 51301D06 03551D0E 04160414 AECF16DF A5D96CC8 115182F5 
+  BC1DA5F6 A4E63696 301F0603 551D2304 18301680 14AECF16 DFA5D96C C8115182 
+  F5BC1DA5 F6A4E636 96300F06 03551D13 0101FF04 05300301 01FF300D 06092A86 
+  4886F70D 01010D05 00038201 0100384C 51B6D4DF 4FDBC212 FC932F9F 0970B332 
+  78A1B578 0876A765 D98F0804 5208B2B0 6B110741 24C54F5E B8F7D476 C1D6C57A 
+  12C97A93 9B942D4F C8B2150E 572F89A3 175671F3 A2FFB625 4C1CE6BB 12A2BFE5 
+  96AF873E 771256DA C651EBC4 2DCDE464 326A587D 24C31EB7 43055541 8A06D616 
+  72D0D26D 34965923 7B98F0CF 9586E1F0 D5C30E59 63C0699A 01D0CFF6 776919E4 
+  25098B50 E3787C40 2F5952C0 E0F0A653 2C2DBB80 3F159855 6D201B46 BA85B348 
+  88C321F7 BC3E0FFA F214EF23 FD8E89FE 8749B35C EB6C70D8 1372549A 8A5F0D84 
+  51F36AC8 A621BFBA 809701A1 25568D68 A0DCE7AB 44891D93 B5FC060B 6842E942 
+  2EF1AEC4 6B08E407 6AC77779 F435
+        quit
+!
+!
+memory free low-watermark processor 79866
+!
+!
+spanning-tree mode rapid-pvst
+!
+enable secret 9 $9$pLq1.dNOefkuYU$xPkOfzeZTTbiK/.XHMOWcEYk7EBaSK9ZWnfgDN39aXI
+!
+username cisco privilege 15 password 7 070C285F4D06
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+crypto isakmp policy 1
+ encryption aes 256
+ hash sha512
+ authentication pre-share
+ group 16
+ lifetime 3600
+crypto isakmp key cisco address 4.4.4.2        
+!
+crypto ipsec security-association lifetime seconds 1800
+!
+crypto ipsec transform-set Site1R2-Site2R2 esp-aes 256 esp-sha512-hmac 
+ mode tunnel
+!
+!
+!
+crypto map CMAP 10 ipsec-isakmp 
+ set peer 4.4.4.2
+ set security-association lifetime seconds 900
+ set transform-set Site1R2-Site2R2 
+ set pfs group14
+ match address 100
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 10.3.3.3 255.255.255.255
+ ip ospf 1 area 0
+!
+interface Ethernet0/0
+ ip address 3.3.3.2 255.255.255.252
+ ip access-group OUTSIDE-IN in
+ crypto map CMAP
+!
+interface Ethernet0/1
+ ip address 10.1.6.1 255.255.255.252
+ ip ospf 1 area 0
+!
+interface Ethernet0/2
+ no ip address
+ shutdown
+!
+interface Ethernet0/3
+ no ip address
+ shutdown
+!
+router ospf 1
+ router-id 10.1.6.1
+ default-information originate
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip route 0.0.0.0 0.0.0.0 3.3.3.1
+ip ssh bulk-mode 131072
+!
+ip access-list extended OUTSIDE-IN
+ 10 permit udp host 4.4.4.2 host 3.3.3.2 eq isakmp
+ 20 permit udp host 4.4.4.2 host 3.3.3.2 eq non500-isakmp
+ 30 permit esp host 4.4.4.2 host 3.3.3.2
+ 40 permit icmp host 4.4.4.2 host 3.3.3.2
+ 41 permit ip host 10.4.4.4 10.1.10.0 0.0.0.255
+ 42 permit tcp 10.2.10.0 0.0.0.255 host 10.1.1.1 eq 22
+ 43 permit tcp 10.2.10.0 0.0.0.255 host 10.3.3.3 eq 22
+ 44 permit icmp 10.2.10.0 0.0.0.255 host 10.3.3.3
+ 45 permit icmp host 10.2.20.3 host 10.3.3.3 log
+ 50 deny ip any any log
+no logging btrace
+ip access-list standard 1
+ 10 permit 10.1.10.0 0.0.0.255
+ 20 permit 10.2.10.0 0.0.0.255
+ip access-list extended 100
+ 10 permit ip 10.1.10.0 0.0.0.255 10.2.10.0 0.0.0.255
+ 20 permit ip 10.1.10.0 0.0.0.255 10.2.20.0 0.0.0.255
+ 30 permit ip 10.1.10.0 0.0.0.255 10.2.99.0 0.0.0.255
+ 36 permit ip 10.1.10.0 0.0.0.255 host 10.4.4.4
+ 40 permit ip 10.1.20.0 0.0.0.255 10.2.10.0 0.0.0.255
+ 50 permit ip 10.1.20.0 0.0.0.255 10.2.20.0 0.0.0.255
+ 51 permit ip 10.1.99.0 0.0.0.255 10.2.10.0 0.0.0.255
+ 60 permit ip host 10.1.20.3 host 10.4.4.4
+ 70 permit ip host 10.3.3.3 host 10.2.20.3
+ 80 permit ip host 10.1.1.1 10.2.10.0 0.0.0.255
+ 90 permit ip host 10.3.3.3 10.2.10.0 0.0.0.255
+!
+!
+!
+!
+!
+control-plane
+!
+!
+!
+line con 0
+ activation-character 13
+ logging synchronous
+line aux 0
+ activation-character 13
+line vty 0 4
+ access-class 1 in
+ activation-character 13
+ transport input ssh
+!
+!
+!
+!
+end
+
