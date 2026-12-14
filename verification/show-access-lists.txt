@@ -1,0 +1,111 @@
+Site1R1#sh access-l
+Standard IP access list 1
+    10 permit 10.1.10.0, wildcard bits 0.0.0.255
+    20 permit 10.2.10.0, wildcard bits 0.0.0.255
+Extended IP access list 100
+    10 permit ip 10.1.10.0 0.0.0.255 10.2.10.0 0.0.0.255
+    20 permit ip 10.1.10.0 0.0.0.255 10.2.20.0 0.0.0.255 (896 matches)
+    30 permit ip 10.1.10.0 0.0.0.255 10.2.99.0 0.0.0.255
+    35 permit ip 10.1.10.0 0.0.0.255 host 10.2.2.2 (314 matches)
+    36 permit ip 10.1.10.0 0.0.0.255 host 10.4.4.4
+    40 permit ip 10.1.20.0 0.0.0.255 10.2.10.0 0.0.0.255
+    50 permit ip 10.1.20.0 0.0.0.255 10.2.20.0 0.0.0.255
+    51 permit ip 10.1.99.0 0.0.0.255 10.2.10.0 0.0.0.255
+    60 permit ip host 10.1.10.2 host 10.2.2.2
+    70 permit ip host 10.1.1.1 host 10.2.10.2 (211 matches)
+    80 permit ip host 10.1.1.1 10.2.10.0 0.0.0.255
+    90 permit ip host 10.3.3.3 10.2.10.0 0.0.0.255
+Extended IP access list OUTSIDE-IN
+    10 permit udp host 2.2.2.2 host 1.1.1.2 eq isakmp (36 matches)
+    20 permit udp host 2.2.2.2 host 1.1.1.2 eq non500-isakmp
+    30 permit esp host 2.2.2.2 host 1.1.1.2 (521 matches)
+    40 permit icmp host 2.2.2.2 host 1.1.1.1
+    41 permit icmp 10.2.10.0 0.0.0.255 host 10.1.1.1 (209 matches)
+    42 permit tcp 10.2.10.0 0.0.0.255 host 10.1.1.1 eq 22
+    43 permit tcp 10.2.10.0 0.0.0.255 host 10.3.3.3 eq 22
+    44 permit icmp 10.2.10.0 0.0.0.255 host 10.3.3.3
+    50 deny ip any any log
+
+Site1R2#sh access-l
+Standard IP access list 1
+    10 permit 10.1.10.0, wildcard bits 0.0.0.255
+    20 permit 10.2.10.0, wildcard bits 0.0.0.255
+Extended IP access list 100
+    10 permit ip 10.1.10.0 0.0.0.255 10.2.10.0 0.0.0.255
+    20 permit ip 10.1.10.0 0.0.0.255 10.2.20.0 0.0.0.255
+    30 permit ip 10.1.10.0 0.0.0.255 10.2.99.0 0.0.0.255
+    36 permit ip 10.1.10.0 0.0.0.255 host 10.4.4.4
+    40 permit ip 10.1.20.0 0.0.0.255 10.2.10.0 0.0.0.255
+    50 permit ip 10.1.20.0 0.0.0.255 10.2.20.0 0.0.0.255
+    51 permit ip 10.1.99.0 0.0.0.255 10.2.10.0 0.0.0.255
+    60 permit ip host 10.1.20.3 host 10.4.4.4 (294 matches)
+    70 permit ip host 10.3.3.3 host 10.2.20.3 (257 matches)
+    80 permit ip host 10.1.1.1 10.2.10.0 0.0.0.255
+    90 permit ip host 10.3.3.3 10.2.10.0 0.0.0.255
+Extended IP access list OUTSIDE-IN
+    10 permit udp host 4.4.4.2 host 3.3.3.2 eq isakmp (42 matches)
+    20 permit udp host 4.4.4.2 host 3.3.3.2 eq non500-isakmp
+    30 permit esp host 4.4.4.2 host 3.3.3.2 (1468 matches)
+    40 permit icmp host 4.4.4.2 host 3.3.3.2
+    41 permit ip host 10.4.4.4 10.1.10.0 0.0.0.255
+    42 permit tcp 10.2.10.0 0.0.0.255 host 10.1.1.1 eq 22
+    43 permit tcp 10.2.10.0 0.0.0.255 host 10.3.3.3 eq 22
+    44 permit icmp 10.2.10.0 0.0.0.255 host 10.3.3.3
+    45 permit icmp host 10.2.20.3 host 10.3.3.3 log (257 matches)
+    50 deny ip any any log
+
+Site2R1#sh access-l
+Standard IP access list 1
+    10 permit 10.1.10.0, wildcard bits 0.0.0.255
+    20 permit 10.2.10.0, wildcard bits 0.0.0.255
+Extended IP access list 100
+    10 permit ip 10.2.10.0 0.0.0.255 10.1.10.0 0.0.0.255
+    20 permit ip 10.2.10.0 0.0.0.255 10.1.20.0 0.0.0.255
+    30 permit ip 10.2.20.0 0.0.0.255 10.1.20.0 0.0.0.255
+    40 permit ip 10.2.20.0 0.0.0.255 10.1.10.0 0.0.0.255
+    50 permit ip 10.2.10.0 0.0.0.255 10.1.99.0 0.0.0.255
+    51 permit ip 10.2.10.0 0.0.0.255 host 10.1.1.1
+    52 permit ip 10.2.10.0 0.0.0.255 host 10.3.3.3
+    55 permit ip 10.2.99.0 0.0.0.255 10.1.10.0 0.0.0.255
+    60 permit ip host 10.2.2.2 host 10.1.10.2 (322 matches)
+    70 permit ip host 10.2.10.2 host 10.1.1.1 (218 matches)
+    80 permit ip host 10.2.2.2 10.1.10.0 0.0.0.255
+    90 permit ip host 10.4.4.4 10.1.10.0 0.0.0.255
+Extended IP access list OUTSIDE-IN
+    10 permit udp host 1.1.1.2 host 2.2.2.2 eq isakmp (48 matches)
+    20 permit udp host 1.1.1.2 host 2.2.2.2 eq non500-isakmp
+    30 permit esp host 1.1.1.2 host 2.2.2.2 (1481 matches)
+    40 permit icmp host 1.1.1.2 host 2.2.2.2
+    45 permit icmp host 10.1.10.2 host 10.2.2.2 log (322 matches)
+    46 permit icmp 10.1.10.0 0.0.0.255 host 10.2.2.2
+    47 permit tcp 10.1.10.0 0.0.0.255 host 10.2.2.2 eq 22
+    48 permit icmp 10.1.10.0 0.0.0.255 host 10.4.4.4
+    49 permit tcp 10.1.10.0 0.0.0.255 host 10.4.4.4 eq 22
+    50 deny ip any any log
+
+Site2R2#sh access-l
+Standard IP access list 1
+    10 permit 10.1.10.0, wildcard bits 0.0.0.255
+    20 permit 10.2.10.0, wildcard bits 0.0.0.255
+Extended IP access list 100
+    10 permit ip 10.2.10.0 0.0.0.255 10.1.10.0 0.0.0.255
+    20 permit ip 10.2.10.0 0.0.0.255 10.1.20.0 0.0.0.255
+    30 permit ip 10.2.20.0 0.0.0.255 10.1.20.0 0.0.0.255
+    40 permit ip 10.2.20.0 0.0.0.255 10.1.10.0 0.0.0.255 (963 matches)
+    50 permit ip 10.2.10.0 0.0.0.255 10.1.99.0 0.0.0.255
+    51 permit ip 10.2.10.0 0.0.0.255 host 10.1.1.1 (3 matches)
+    52 permit ip 10.2.10.0 0.0.0.255 host 10.3.3.3
+    55 permit ip 10.2.99.0 0.0.0.255 10.1.10.0 0.0.0.255
+    56 permit ip host 10.4.4.4 10.1.10.0 0.0.0.255
+    60 permit ip host 10.4.4.4 host 10.1.20.3 (302 matches)
+    70 permit ip host 10.2.20.3 host 10.3.3.3 (267 matches)
+Extended IP access list OUTSIDE-IN
+    10 permit udp host 3.3.3.2 host 4.4.4.2 eq isakmp (34 matches)
+    20 permit udp host 3.3.3.2 host 4.4.4.2 eq non500-isakmp
+    30 permit esp host 3.3.3.2 host 4.4.4.2 (568 matches)
+    40 permit icmp host 3.3.3.2 host 4.4.4.2
+    45 permit icmp host 10.1.20.3 host 10.4.4.4 log (302 matches)
+    46 permit icmp 10.1.10.0 0.0.0.255 host 10.4.4.4
+    47 permit tcp 10.1.10.0 0.0.0.255 host 10.4.4.4 eq 22
+    50 deny ip any any log (4 matches)
+

@@ -1,0 +1,58 @@
+Site1R1#sh ip ospf neigh
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.1.5.2          1   FULL/DR         00:00:39    10.1.5.2        Ethernet0/1
+
+Site1R2#sh ip ospf neigh
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.1.6.2          1   FULL/BDR        00:00:35    10.1.6.2        Ethernet0/1
+
+Site1Sw1#sh ip ospf neigh
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.1.6.2          1   FULL/BDR        00:00:35    10.1.99.3       Vlan99
+10.1.6.2          1   FULL/BDR        00:00:31    10.1.20.3       Vlan20
+10.1.6.2          1   FULL/BDR        00:00:34    10.1.10.3       Vlan10
+10.1.5.1          1   FULL/BDR        00:00:36    10.1.5.1        Vlan5
+
+Site1Sw2#sh ip ospf neigh
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.1.5.2          1   FULL/DR         00:00:34    10.1.99.2       Vlan99
+10.1.5.2          1   FULL/DR         00:00:36    10.1.20.2       Vlan20
+10.1.5.2          1   FULL/DR         00:00:37    10.1.10.2       Vlan10
+10.1.6.1          1   FULL/DR         00:00:35    10.1.6.1        Vlan6
+
+Site2R1#sh ip ospf neigh
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.2.5.2          1   FULL/BDR        00:00:31    10.2.5.2        Ethernet0/1
+
+Site2R2#sh ip ospf neigh
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.2.6.2          1   FULL/BDR        00:00:34    10.2.6.2        Ethernet0/1
+
+Site2Sw1#sh ip ospf neigh
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.2.6.2          1   FULL/DR         00:00:35    10.2.99.3       Vlan99
+10.2.6.2          1   FULL/DR         00:00:37    10.2.20.3       Vlan20
+10.2.6.2          1   FULL/DR         00:00:34    10.2.10.3       Vlan10
+10.2.5.1          1   FULL/DR         00:00:37    10.2.5.1        Vlan5
+
+Site2Sw2#sh ip ospf neigh
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.2.5.2          1   FULL/BDR        00:00:36    10.2.99.2       Vlan99
+10.2.5.2          1   FULL/BDR        00:00:35    10.2.20.2       Vlan20
+10.2.5.2          1   FULL/BDR        00:00:34    10.2.10.2       Vlan10
+10.2.6.1          1   FULL/DR         00:00:32    10.2.6.1        Vlan6
+
+
+
+
+
+
+

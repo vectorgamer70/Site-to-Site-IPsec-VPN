@@ -1,0 +1,33 @@
+Site1Sw1#sh standby br
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl10        1    150 P Active  local           10.1.10.3       10.1.10.1
+Vl20        1    100 P Standby 10.1.20.3       local           10.1.20.1
+Vl99        1    150 P Active  local           10.1.99.3       10.1.99.1
+
+Site1Sw2#sh standby br
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl10        1    100 P Standby 10.1.10.2       local           10.1.10.1
+Vl20        1    150 P Active  local           10.1.20.2       10.1.20.1
+Vl99        1    100 P Standby 10.1.99.2       local           10.1.99.1
+
+Site2Sw1#sh standby br
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl10        1    150 P Active  local           10.2.10.3       10.2.10.1
+Vl20        1    100 P Standby 10.2.20.3       local           10.2.20.1
+Vl99        1    150 P Active  local           10.2.99.3       10.2.99.1
+
+Site2Sw2#sh standby br
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl10        1    100 P Standby 10.2.10.2       local           10.2.10.1
+Vl20        1    150 P Active  local           10.2.20.2       10.2.20.1
+Vl99        1    100 P Standby 10.2.99.2       local           10.2.99.1
+
+

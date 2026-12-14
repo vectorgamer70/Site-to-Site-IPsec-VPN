@@ -1,0 +1,1632 @@
+Site1R1#sh crypto ipsec sa 
+
+interface: Ethernet0/0
+    Crypto map tag: CMAP, local addr 1.1.1.2
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.1.20.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.2.20.0/255.255.255.0/0/0)
+   current_peer 2.2.2.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+          
+     local crypto endpt.: 1.1.1.2, remote crypto endpt.: 2.2.2.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.1.10.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.2.10.0/255.255.255.0/0/0)
+   current_peer 2.2.2.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 1.1.1.2, remote crypto endpt.: 2.2.2.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+          
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.1.1.1/255.255.255.255/0/0)
+   remote ident (addr/mask/prot/port): (10.2.10.0/255.255.255.0/0/0)
+   current_peer 2.2.2.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 1.1.1.2, remote crypto endpt.: 2.2.2.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+          
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.1.10.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.2.2.2/255.255.255.255/0/0)
+   current_peer 2.2.2.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 251, #pkts encrypt: 251, #pkts digest: 251
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 1.1.1.2, remote crypto endpt.: 2.2.2.2
+     plaintext mtu 1422, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x82C45E5B(2193907291)
+     PFS (Y/N): Y, DH group: group14
+          
+     inbound esp sas:
+      spi: 0xC234EA4F(3258247759)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 7, flow_id: 7, sibling_flags FFFFFFFF80004040, crypto map: CMAP, initiator : True
+         sa timing: remaining key lifetime (k/sec): (4284497/301)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+      spi: 0x82C45E5B(2193907291)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 8, flow_id: 8, sibling_flags FFFFFFFF80004040, crypto map: CMAP, initiator : True
+         sa timing: remaining key lifetime (k/sec): (4284479/301)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.3.3.3/255.255.255.255/0/0)
+   remote ident (addr/mask/prot/port): (10.2.10.0/255.255.255.0/0/0)
+   current_peer 2.2.2.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 1.1.1.2, remote crypto endpt.: 2.2.2.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.1.1.1/255.255.255.255/0/0)
+   remote ident (addr/mask/prot/port): (10.2.10.2/255.255.255.255/0/0)
+   current_peer 2.2.2.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 148, #pkts encrypt: 148, #pkts digest: 148
+    #pkts decaps: 147, #pkts decrypt: 147, #pkts verify: 147
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 1.1.1.2, remote crypto endpt.: 2.2.2.2
+     plaintext mtu 1422, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x190E20B7(420356279)
+     PFS (Y/N): Y, DH group: group14
+
+     inbound esp sas:
+      spi: 0xB4698CB4(3026816180)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 5, flow_id: 5, sibling_flags FFFFFFFFC0004040, crypto map: CMAP, initiator : True
+         sa timing: remaining key lifetime (k/sec): (4184779/124)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+      spi: 0xC044C69A(3225732762)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 13, flow_id: 13, sibling_flags FFFFFFFF80004040, crypto map: CMAP, initiator : True
+         sa timing: remaining key lifetime (k/sec): (4310375/851)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+      spi: 0x4062419(67511321)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 6, flow_id: 6, sibling_flags FFFFFFFFC0004040, crypto map: CMAP, initiator : True
+         sa timing: remaining key lifetime (k/sec): (4184779/124)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+      spi: 0x190E20B7(420356279)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 14, flow_id: 14, sibling_flags FFFFFFFF80004040, crypto map: CMAP, initiator : True
+         sa timing: remaining key lifetime (k/sec): (4310375/851)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.1.10.2/255.255.255.255/0/0)
+   remote ident (addr/mask/prot/port): (10.2.2.2/255.255.255.255/0/0)
+   current_peer 2.2.2.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 250, #pkts decrypt: 250, #pkts verify: 250
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 1.1.1.2, remote crypto endpt.: 2.2.2.2
+     plaintext mtu 1422, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x65916293(1704026771)
+     PFS (Y/N): Y, DH group: group14
+
+     inbound esp sas:
+      spi: 0xE5935B2B(3851639595)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 11, flow_id: 11, sibling_flags FFFFFFFF80000040, crypto map: CMAP, initiator : False
+         sa timing: remaining key lifetime (k/sec): (4315389/336)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+      spi: 0x65916293(1704026771)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 12, flow_id: 12, sibling_flags FFFFFFFF80000040, crypto map: CMAP, initiator : False
+         sa timing: remaining key lifetime (k/sec): (4315406/336)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.1.10.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.4.4.4/255.255.255.255/0/0)
+   current_peer 2.2.2.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 1.1.1.2, remote crypto endpt.: 2.2.2.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.1.20.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.2.10.0/255.255.255.0/0/0)
+   current_peer 2.2.2.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 1.1.1.2, remote crypto endpt.: 2.2.2.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.1.10.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.2.20.0/255.255.255.0/0/0)
+   current_peer 2.2.2.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 576, #pkts encrypt: 576, #pkts digest: 576
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 1.1.1.2, remote crypto endpt.: 2.2.2.2
+     plaintext mtu 1422, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x4B3C5A16(1262246422)
+     PFS (Y/N): Y, DH group: group14
+
+     inbound esp sas:
+      spi: 0x922B7565(2452321637)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 9, flow_id: 9, sibling_flags FFFFFFFF80004040, crypto map: CMAP, initiator : True
+         sa timing: remaining key lifetime (k/sec): (4192207/323)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+      spi: 0x4B3C5A16(1262246422)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 10, flow_id: 10, sibling_flags FFFFFFFF80004040, crypto map: CMAP, initiator : True
+         sa timing: remaining key lifetime (k/sec): (4192110/323)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.1.99.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.2.10.0/255.255.255.0/0/0)
+   current_peer 2.2.2.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 1.1.1.2, remote crypto endpt.: 2.2.2.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+          
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.1.10.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.2.99.0/255.255.255.0/0/0)
+   current_peer 2.2.2.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 1.1.1.2, remote crypto endpt.: 2.2.2.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+          
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+Site1R2#sh crypto ipsec sa
+
+interface: Ethernet0/0
+    Crypto map tag: CMAP, local addr 3.3.3.2
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.1.20.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.2.20.0/255.255.255.0/0/0)
+   current_peer 4.4.4.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 3.3.3.2, remote crypto endpt.: 4.4.4.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.1.10.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.2.10.0/255.255.255.0/0/0)
+   current_peer 4.4.4.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 3.3.3.2, remote crypto endpt.: 4.4.4.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.1.1.1/255.255.255.255/0/0)
+   remote ident (addr/mask/prot/port): (10.2.10.0/255.255.255.0/0/0)
+   current_peer 4.4.4.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 2, #pkts decrypt: 2, #pkts verify: 2
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 3.3.3.2, remote crypto endpt.: 4.4.4.2
+     plaintext mtu 1422, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0xB1049D44(2969869636)
+     PFS (Y/N): Y, DH group: group14
+
+     inbound esp sas:
+      spi: 0x740B3AC3(1946892995)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 13, flow_id: 13, sibling_flags FFFFFFFF80000040, crypto map: CMAP, initiator : False
+         sa timing: remaining key lifetime (k/sec): (4179238/801)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+      spi: 0xB1049D44(2969869636)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 14, flow_id: 14, sibling_flags FFFFFFFF80000040, crypto map: CMAP, initiator : False
+         sa timing: remaining key lifetime (k/sec): (4179238/801)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.3.3.3/255.255.255.255/0/0)
+   remote ident (addr/mask/prot/port): (10.2.10.0/255.255.255.0/0/0)
+   current_peer 4.4.4.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 3.3.3.2, remote crypto endpt.: 4.4.4.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.1.10.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.4.4.4/255.255.255.255/0/0)
+   current_peer 4.4.4.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 3.3.3.2, remote crypto endpt.: 4.4.4.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.1.20.3/255.255.255.255/0/0)
+   remote ident (addr/mask/prot/port): (10.4.4.4/255.255.255.255/0/0)
+   current_peer 4.4.4.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 239, #pkts encrypt: 239, #pkts digest: 239
+    #pkts decaps: 239, #pkts decrypt: 239, #pkts verify: 239
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 3.3.3.2, remote crypto endpt.: 4.4.4.2
+     plaintext mtu 1422, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0xA99288F0(2844952816)
+     PFS (Y/N): Y, DH group: group14
+
+     inbound esp sas:
+      spi: 0xD10FF2E4(3507483364)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 9, flow_id: 9, sibling_flags FFFFFFFF80004040, crypto map: CMAP, initiator : True
+         sa timing: remaining key lifetime (k/sec): (4328483/384)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+      spi: 0xA99288F0(2844952816)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 10, flow_id: 10, sibling_flags FFFFFFFF80004040, crypto map: CMAP, initiator : True
+         sa timing: remaining key lifetime (k/sec): (4328483/384)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.3.3.3/255.255.255.255/0/0)
+   remote ident (addr/mask/prot/port): (10.2.20.3/255.255.255.255/0/0)
+   current_peer 4.4.4.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 203, #pkts encrypt: 203, #pkts digest: 203
+    #pkts decaps: 203, #pkts decrypt: 203, #pkts verify: 203
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 3.3.3.2, remote crypto endpt.: 4.4.4.2
+     plaintext mtu 1422, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0xA3DA6376(2748998518)
+     PFS (Y/N): Y, DH group: group14
+
+     inbound esp sas:
+      spi: 0x345A720C(878342668)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 11, flow_id: 11, sibling_flags FFFFFFFF80000040, crypto map: CMAP, initiator : False
+         sa timing: remaining key lifetime (k/sec): (4278598/611)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+      spi: 0xA3DA6376(2748998518)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 12, flow_id: 12, sibling_flags FFFFFFFF80000040, crypto map: CMAP, initiator : False
+         sa timing: remaining key lifetime (k/sec): (4278598/611)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.1.20.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.2.10.0/255.255.255.0/0/0)
+   current_peer 4.4.4.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 3.3.3.2, remote crypto endpt.: 4.4.4.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.1.10.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.2.20.0/255.255.255.0/0/0)
+   current_peer 4.4.4.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 641, #pkts decrypt: 641, #pkts verify: 641
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 3.3.3.2, remote crypto endpt.: 4.4.4.2
+     plaintext mtu 1422, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x5017B7C1(1343731649)
+     PFS (Y/N): Y, DH group: group14
+
+     inbound esp sas:
+      spi: 0x6F03070E(1862469390)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 7, flow_id: 7, sibling_flags FFFFFFFF80000040, crypto map: CMAP, initiator : False
+         sa timing: remaining key lifetime (k/sec): (4286133/257)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+      spi: 0x5017B7C1(1343731649)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 8, flow_id: 8, sibling_flags FFFFFFFF80000040, crypto map: CMAP, initiator : False
+         sa timing: remaining key lifetime (k/sec): (4286240/257)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.1.99.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.2.10.0/255.255.255.0/0/0)
+   current_peer 4.4.4.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 3.3.3.2, remote crypto endpt.: 4.4.4.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.1.10.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.2.99.0/255.255.255.0/0/0)
+   current_peer 4.4.4.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 3.3.3.2, remote crypto endpt.: 4.4.4.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+Site2R1#sh crypto ipsec sa
+
+interface: Ethernet0/0
+    Crypto map tag: CMAP, local addr 2.2.2.2
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.2.20.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.1.20.0/255.255.255.0/0/0)
+   current_peer 1.1.1.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 2.2.2.2, remote crypto endpt.: 1.1.1.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.2.10.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.1.10.0/255.255.255.0/0/0)
+   current_peer 1.1.1.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 2.2.2.2, remote crypto endpt.: 1.1.1.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.2.2.2/255.255.255.255/0/0)
+   remote ident (addr/mask/prot/port): (10.1.10.0/255.255.255.0/0/0)
+   current_peer 1.1.1.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 274, #pkts decrypt: 274, #pkts verify: 274
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 2.2.2.2, remote crypto endpt.: 1.1.1.2
+     plaintext mtu 1422, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0xC234EA4F(3258247759)
+     PFS (Y/N): Y, DH group: group14
+
+     inbound esp sas:
+      spi: 0x82C45E5B(2193907291)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 7, flow_id: 7, sibling_flags FFFFFFFF80000040, crypto map: CMAP, initiator : False
+         sa timing: remaining key lifetime (k/sec): (4179111/182)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+      spi: 0xC234EA4F(3258247759)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 8, flow_id: 8, sibling_flags FFFFFFFF80000040, crypto map: CMAP, initiator : False
+         sa timing: remaining key lifetime (k/sec): (4179132/182)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.2.10.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.1.1.1/255.255.255.255/0/0)
+   current_peer 1.1.1.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 2.2.2.2, remote crypto endpt.: 1.1.1.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.2.10.2/255.255.255.255/0/0)
+   remote ident (addr/mask/prot/port): (10.1.1.1/255.255.255.255/0/0)
+   current_peer 1.1.1.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 170, #pkts encrypt: 170, #pkts digest: 170
+    #pkts decaps: 171, #pkts decrypt: 171, #pkts verify: 171
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 2.2.2.2, remote crypto endpt.: 1.1.1.2
+     plaintext mtu 1422, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0xC044C69A(3225732762)
+     PFS (Y/N): Y, DH group: group14
+
+     inbound esp sas:
+      spi: 0x190E20B7(420356279)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 13, flow_id: 13, sibling_flags FFFFFFFF80000040, crypto map: CMAP, initiator : False
+         sa timing: remaining key lifetime (k/sec): (4341474/731)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+      spi: 0xC044C69A(3225732762)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 14, flow_id: 14, sibling_flags FFFFFFFF80000040, crypto map: CMAP, initiator : False
+         sa timing: remaining key lifetime (k/sec): (4341474/731)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.2.2.2/255.255.255.255/0/0)
+   remote ident (addr/mask/prot/port): (10.1.10.2/255.255.255.255/0/0)
+   current_peer 1.1.1.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 273, #pkts encrypt: 273, #pkts digest: 273
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 2.2.2.2, remote crypto endpt.: 1.1.1.2
+     plaintext mtu 1422, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0xE5935B2B(3851639595)
+     PFS (Y/N): Y, DH group: group14
+
+     inbound esp sas:
+      spi: 0x65916293(1704026771)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 11, flow_id: 11, sibling_flags FFFFFFFF80004040, crypto map: CMAP, initiator : True
+         sa timing: remaining key lifetime (k/sec): (4314011/217)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+      spi: 0xE5935B2B(3851639595)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 12, flow_id: 12, sibling_flags FFFFFFFF80004040, crypto map: CMAP, initiator : True
+         sa timing: remaining key lifetime (k/sec): (4313991/217)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.2.10.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.3.3.3/255.255.255.255/0/0)
+   current_peer 1.1.1.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 2.2.2.2, remote crypto endpt.: 1.1.1.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.4.4.4/255.255.255.255/0/0)
+   remote ident (addr/mask/prot/port): (10.1.10.0/255.255.255.0/0/0)
+   current_peer 1.1.1.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 2.2.2.2, remote crypto endpt.: 1.1.1.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.2.20.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.1.10.0/255.255.255.0/0/0)
+   current_peer 1.1.1.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 695, #pkts decrypt: 695, #pkts verify: 695
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 2.2.2.2, remote crypto endpt.: 1.1.1.2
+     plaintext mtu 1422, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x922B7565(2452321637)
+     PFS (Y/N): Y, DH group: group14
+
+     inbound esp sas:
+      spi: 0x4B3C5A16(1262246422)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 9, flow_id: 9, sibling_flags FFFFFFFF80000040, crypto map: CMAP, initiator : False
+         sa timing: remaining key lifetime (k/sec): (4163794/204)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+      spi: 0x922B7565(2452321637)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 10, flow_id: 10, sibling_flags FFFFFFFF80000040, crypto map: CMAP, initiator : False
+         sa timing: remaining key lifetime (k/sec): (4163911/204)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.2.10.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.1.20.0/255.255.255.0/0/0)
+   current_peer 1.1.1.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 2.2.2.2, remote crypto endpt.: 1.1.1.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.2.99.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.1.10.0/255.255.255.0/0/0)
+   current_peer 1.1.1.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 2.2.2.2, remote crypto endpt.: 1.1.1.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.2.10.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.1.99.0/255.255.255.0/0/0)
+   current_peer 1.1.1.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 2.2.2.2, remote crypto endpt.: 1.1.1.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+Site2R2#sh crypto ipsec sa
+
+interface: Ethernet0/0
+    Crypto map tag: CMAP, local addr 4.4.4.2
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.2.20.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.1.20.0/255.255.255.0/0/0)
+   current_peer 3.3.3.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 4.4.4.2, remote crypto endpt.: 3.3.3.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.2.10.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.1.10.0/255.255.255.0/0/0)
+   current_peer 3.3.3.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 4.4.4.2, remote crypto endpt.: 3.3.3.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.2.10.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.1.1.1/255.255.255.255/0/0)
+   current_peer 3.3.3.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 2, #pkts encrypt: 2, #pkts digest: 2
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 4.4.4.2, remote crypto endpt.: 3.3.3.2
+     plaintext mtu 1422, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x740B3AC3(1946892995)
+     PFS (Y/N): Y, DH group: group14
+
+     inbound esp sas:
+      spi: 0xB1049D44(2969869636)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 13, flow_id: 13, sibling_flags FFFFFFFF80004040, crypto map: CMAP, initiator : True
+         sa timing: remaining key lifetime (k/sec): (4322576/698)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+      spi: 0x740B3AC3(1946892995)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 14, flow_id: 14, sibling_flags FFFFFFFF80004040, crypto map: CMAP, initiator : True
+         sa timing: remaining key lifetime (k/sec): (4322576/698)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.2.10.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.3.3.3/255.255.255.255/0/0)
+   current_peer 3.3.3.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 4.4.4.2, remote crypto endpt.: 3.3.3.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.4.4.4/255.255.255.255/0/0)
+   remote ident (addr/mask/prot/port): (10.1.10.0/255.255.255.0/0/0)
+   current_peer 3.3.3.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 4.4.4.2, remote crypto endpt.: 3.3.3.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.4.4.4/255.255.255.255/0/0)
+   remote ident (addr/mask/prot/port): (10.1.20.3/255.255.255.255/0/0)
+   current_peer 3.3.3.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 259, #pkts encrypt: 259, #pkts digest: 259
+    #pkts decaps: 259, #pkts decrypt: 259, #pkts verify: 259
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 4.4.4.2, remote crypto endpt.: 3.3.3.2
+     plaintext mtu 1422, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0xD10FF2E4(3507483364)
+     PFS (Y/N): Y, DH group: group14
+
+     inbound esp sas:
+      spi: 0xA99288F0(2844952816)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 9, flow_id: 9, sibling_flags FFFFFFFF80000040, crypto map: CMAP, initiator : False
+         sa timing: remaining key lifetime (k/sec): (4198845/280)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+      spi: 0xD10FF2E4(3507483364)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 10, flow_id: 10, sibling_flags FFFFFFFF80000040, crypto map: CMAP, initiator : False
+         sa timing: remaining key lifetime (k/sec): (4198845/280)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.2.20.3/255.255.255.255/0/0)
+   remote ident (addr/mask/prot/port): (10.3.3.3/255.255.255.255/0/0)
+   current_peer 3.3.3.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 223, #pkts encrypt: 223, #pkts digest: 223
+    #pkts decaps: 223, #pkts decrypt: 223, #pkts verify: 223
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 4.4.4.2, remote crypto endpt.: 3.3.3.2
+     plaintext mtu 1422, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x345A720C(878342668)
+     PFS (Y/N): Y, DH group: group14
+
+     inbound esp sas:
+      spi: 0xA3DA6376(2748998518)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 11, flow_id: 11, sibling_flags FFFFFFFF80004040, crypto map: CMAP, initiator : True
+         sa timing: remaining key lifetime (k/sec): (4229333/508)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+      spi: 0x345A720C(878342668)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 12, flow_id: 12, sibling_flags FFFFFFFF80004040, crypto map: CMAP, initiator : True
+         sa timing: remaining key lifetime (k/sec): (4229333/508)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.2.20.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.1.10.0/255.255.255.0/0/0)
+   current_peer 3.3.3.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 745, #pkts encrypt: 745, #pkts digest: 745
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 4.4.4.2, remote crypto endpt.: 3.3.3.2
+     plaintext mtu 1422, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x6F03070E(1862469390)
+     PFS (Y/N): Y, DH group: group14
+
+     inbound esp sas:
+      spi: 0x5017B7C1(1343731649)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 7, flow_id: 7, sibling_flags FFFFFFFF80004040, crypto map: CMAP, initiator : True
+         sa timing: remaining key lifetime (k/sec): (4222661/154)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+      spi: 0x6F03070E(1862469390)
+        transform: esp-256-aes esp-sha512-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 8, flow_id: 8, sibling_flags FFFFFFFF80004040, crypto map: CMAP, initiator : True
+         sa timing: remaining key lifetime (k/sec): (4222535/154)
+        IV size: 16 bytes
+        replay detection support: Y
+        Status: ACTIVE(ACTIVE)
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.2.10.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.1.20.0/255.255.255.0/0/0)
+   current_peer 3.3.3.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 4.4.4.2, remote crypto endpt.: 3.3.3.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.2.99.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.1.10.0/255.255.255.0/0/0)
+   current_peer 3.3.3.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 4.4.4.2, remote crypto endpt.: 3.3.3.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.2.10.0/255.255.255.0/0/0)
+   remote ident (addr/mask/prot/port): (10.1.99.0/255.255.255.0/0/0)
+   current_peer 3.3.3.2 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 4.4.4.2, remote crypto endpt.: 3.3.3.2
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb Ethernet0/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+
+
+
+
+
+

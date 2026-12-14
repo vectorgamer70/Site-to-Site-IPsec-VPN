@@ -1,0 +1,22 @@
+Site1R1#sh crypto isakmp sa
+IPv4 Crypto ISAKMP SA
+dst             src             state          conn-id status
+2.2.2.2         1.1.1.2         QM_IDLE           1001 ACTIVE
+
+Site1R2#sh crypto isakmp sa
+IPv4 Crypto ISAKMP SA
+dst             src             state          conn-id status
+4.4.4.2         3.3.3.2         QM_IDLE           1001 ACTIVE
+
+Site2R1#sh crypto isakmp sa
+IPv4 Crypto ISAKMP SA
+dst             src             state          conn-id status
+2.2.2.2         1.1.1.2         QM_IDLE           1001 ACTIVE
+
+Site2R2#sh crypto isakmp sa
+IPv4 Crypto ISAKMP SA
+dst             src             state          conn-id status
+4.4.4.2         3.3.3.2         QM_IDLE           1001 ACTIVE
+
+
+

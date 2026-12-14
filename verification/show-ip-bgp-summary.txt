@@ -1,0 +1,31 @@
+ISP1#sh ip bgp summ
+BGP router identifier 8.8.8.8, local AS number 65001
+BGP table version is 8, main routing table version 8
+7 network entries using 1736 bytes of memory
+8 path entries using 1088 bytes of memory
+2/2 BGP path/bestpath attribute entries using 608 bytes of memory
+1 BGP AS-PATH entries using 24 bytes of memory
+0 BGP route-map cache entries using 0 bytes of memory
+0 BGP filter-list cache entries using 0 bytes of memory
+BGP using 3456 total bytes of memory
+BGP activity 7/0 prefixes, 8/0 paths, scan interval 60 secs
+7 networks peaked at 14:59:41 Dec 14 2026 UTC (00:00:38.349 ago)
+
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+7.7.7.2         4        65002       5       5        8    0    0 00:01:30        4
+
+ISP2#sh ip bgp summ
+BGP router identifier 9.9.9.9, local AS number 65002
+BGP table version is 8, main routing table version 8
+7 network entries using 1736 bytes of memory
+8 path entries using 1088 bytes of memory
+2/2 BGP path/bestpath attribute entries using 608 bytes of memory
+1 BGP AS-PATH entries using 24 bytes of memory
+0 BGP route-map cache entries using 0 bytes of memory
+0 BGP filter-list cache entries using 0 bytes of memory
+BGP using 3456 total bytes of memory
+BGP activity 7/0 prefixes, 8/0 paths, scan interval 60 secs
+7 networks peaked at 14:59:42 Dec 14 2026 UTC (00:01:13.222 ago)
+
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+7.7.7.1         4        65001       6       6        8    0    0 00:02:06        4
